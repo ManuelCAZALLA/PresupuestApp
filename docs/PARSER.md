@@ -35,13 +35,13 @@ ParsedLine {
    - `bonusAlias`: 1 si el texto normalizado coincide con un alias o sinónimo.
    - **Regla de números**: si el segmento trae una especificación numérica y la partida tiene OTRO número en la misma posición semántica (80 vs 50), `score × 0,5` y nunca será `auto`.
 5. **Decidir**:
-   - `auto`: mejor ≥ 0,85 y ventaja sobre la segunda ≥ 0,10, sin conflicto de números.
+   - `auto`: mejor ≥ 0,80 y ventaja sobre la segunda ≥ 0,10, sin conflicto de números.
    - `ambiguous`: mejor ≥ 0,45 → mostrar hasta 3 candidatos.
    - `none`: resto.
 6. **Unidades**: si el usuario dijo "metros" y la partida está en "ud" (o similar), `warning = unitMismatch`. No se calcula en silencio.
 7. **Aprender**: al resolver una línea, `LearnAlias` guarda la frase como alias.
 
-Los umbrales (0,85 / 0,10 / 0,45) y pesos son valores iniciales: se ajustan con las fixtures, nunca a ojo.
+Los umbrales (0,80 / 0,10 / 0,45) y pesos son valores iniciales calibrados con las fixtures (D-025): se ajustan con las fixtures, nunca a ojo.
 
 ## Datos configurables (JSON, sin código)
 - `Resources/Packs/synonyms_es.json`: grupos de sinónimos por oficio.

@@ -1,0 +1,25 @@
+{
+  "_comment": "DATOS DE PRUEBA. Los precios NO son reales. No usar en producción.",
+  "trade": "mason",
+  "synonyms": [
+    ["cemento", "saco de cemento", "portland"],
+    ["ladrillo", "ladrillos", "tabique"],
+    ["arena", "arido fino"],
+    ["yeso", "escayola"],
+    ["pintura", "pintura plastica"],
+    ["mano de obra", "hora de trabajo"]
+  ],
+  "items": [
+    { "id": "cemento-saco",      "name": "Saco de cemento 25 kg",      "aliases": [],                    "unit": "ud", "price": 5.00,  "kind": "material", "category": "Materiales" },
+    { "id": "ladrillo-hueco",    "name": "Ladrillo hueco",             "aliases": ["tabique hueco"],     "unit": "ud", "price": 0.30,  "kind": "material", "category": "Materiales" },
+    { "id": "ladrillo-macizo",   "name": "Ladrillo macizo",            "aliases": [],                    "unit": "ud", "price": 0.45,  "kind": "material", "category": "Materiales" },
+    { "id": "arena-m3",          "name": "Arena",                      "aliases": [],                    "unit": "m3", "price": 25.00, "kind": "material", "category": "Áridos" },
+    { "id": "mortero-saco",      "name": "Saco de mortero 25 kg",      "aliases": ["mortero"],           "unit": "ud", "price": 6.00,  "kind": "material", "category": "Materiales" },
+    { "id": "yeso-saco",         "name": "Saco de yeso 20 kg",         "aliases": [],                    "unit": "ud", "price": 7.00,  "kind": "material", "category": "Materiales" },
+    { "id": "pintura-blanca",    "name": "Pintura blanca 15 L",        "aliases": ["pintura plastica"],  "unit": "ud", "price": 18.00, "kind": "material", "category": "Pintura" },
+    { "id": "pintura-color",     "name": "Pintura color 15 L",         "aliases": [],                    "unit": "ud", "price": 22.00, "kind": "material", "category": "Pintura" },
+    { "id": "azulejo-m2",        "name": "Azulejo blanco",             "aliases": ["baldosa blanca"],    "unit": "m2", "price": 12.00, "kind": "material", "category": "Revestimiento" },
+    { "id": "mano-obra-hora",    "name": "Mano de obra (hora)",        "aliases": [],                    "unit": "h",  "price": 28.00, "kind": "labor",    "category": "Mano de obra" },
+    { "id": "desplazamiento",    "name": "Desplazamiento",             "aliases": [],                    "unit": "ud", "price": 15.00, "kind": "travel",   "category": "Servicios" }
+  ]
+}

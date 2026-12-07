@@ -20,13 +20,14 @@ Estado: [ ] pendiente · [~] en curso · [x] hecho.
 - Casos de uso `CreateQuote`, `DuplicateQuote`, `ChangeQuoteStatus`, `CheckQuota` con repositorios falsos.
 **Hecho cuando**: vectores en verde; cobertura de cálculo del 100 % de ramas.
 
-## [ ] M2 — Motor de interpretación
+## [x] M2 — Motor de interpretación
 **Dueños**: domain_engineer + qa_engineer.
 - Normalizador, números en palabras, segmentador, extractor de cantidad, puntuador, decisor.
 - `ParserEvaluationTests` con las fixtures de fontanería incluidas.
 - Fixtures nuevas para albañilería y electricidad (con PRUEBA en los precios).
 **Hecho cuando**: autoPrecision ≥ 98 %, falseAutoRate ≤ 2 %, ambiguousRecall ≥ 90 % en las fixtures.
 Es el hito de mayor riesgo: no se pasa a M5 sin cumplirlo.
+**Estado (2026-12-07)**: implementado en `Packages/QuoteCore/Sources/QuoteCore/Engine` (Normalizer, Segmenter, QuantityExtractor, Scorer, Matcher, RequestInterpreter, SynonymTable, NumberWords, Stopwords) con recursos JSON en `Sources/QuoteCore/Resources`. `ParserEvaluationTests` evalúa fontanería, albañilería y electricidad (`Packages/QuoteCore/Tests/QuoteCoreTests/Fixtures/*`): autoPrecision 100 %, falseAutoRate 0 %, ambiguousRecall 100 %, noneAccuracy 100 %. Umbral `auto` calibrado a 0,80 (D-025). `swift test --package-path Packages/QuoteCore` en verde (72 tests, 12 suites).
 
 ## [ ] M3 — Persistencia, catálogo y onboarding
 **Dueños**: data_engineer + ui_engineer.
@@ -47,7 +48,7 @@ Es el hito de mayor riesgo: no se pasa a M5 sin cumplirlo.
 **Hecho cuando**: una tarifa real de ejemplo (Excel y CSV) se importa y revisa en menos de 2 minutos.
 **Estado (2026-10-18)**: implementado. Dominio en `Packages/QuoteCore/Sources/QuoteCore/Import` (39 tests con `swift test`), lectores en `App/Data/Import` y verificación de los 5 archivos de `Tests/ImportSamples` contra `expected_imports.json` en el target `AppTests` (9 tests con `xcodebuild test`). Queda la comprobación manual del flujo en el simulador (ver "Hecho cuando", menos de 2 minutos).
 
-## [~] M4b — Flujo completo sin dictado
+## [x] M4b — Flujo completo sin dictado
 **Dueños**: architect + qa_engineer + domain_engineer + data_engineer + ui_engineer.
 - Recorrido de punta a punta sin voz: onboarding → importar tarifa → catálogo → presupuesto a mano → PDF → compartir.
 - Navegación: `TabView` con pestañas **Presupuestos**, **Precios**, **Agrupaciones** y **Clientes**, que aparecen tras completar el onboarding; **Ajustes** se abre con el engranaje de la esquina superior derecha y no ocupa pestaña (D-021). Mientras no esté puesta la bandera `hasCompletedOnboarding` (D-016) se abre `Onboarding` (S1) a pantalla completa.

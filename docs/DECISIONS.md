@@ -186,3 +186,10 @@ Formato: cada decisión lleva fecha, estado y motivo. Una decisión nueva se añ
 - **Decisión**: el catálogo `Localizable.xcstrings` incluye español (España), inglés, español latinoamericano (`es-419`), francés, alemán, italiano y portugués de Brasil (`pt-BR`). iOS selecciona el idioma según la configuración del sistema. Los textos del PDF también se localizan. Los importes continúan en EUR, con separadores y formato de fecha de la región del dispositivo.
 - **Motivo**: ampliar el acceso a la interfaz sin duplicar pantallas ni alterar el dominio.
 - **Consecuencia**: las tasas fiscales siguen siendo editables y mantienen el valor inicial del producto español (21 %); la localización de idioma no convierte la app en una solución fiscal para otros países (Q-011).
+
+## D-025 — Umbral auto del parser calibrado con fixtures
+- **Fecha**: 2026-12-07
+- **Estado**: aceptada
+- **Decisión**: el umbral de `auto` se fija en 0,80 (margen 0,10, ambiguo 0,45) tras medir contra las fixtures de fontanería, albañilería y electricidad. La fórmula de puntuación mantiene los pesos de `PARSER.md` (0,45 solape, 0,35 trigramas, 0,20 alias) y añade dos bonos deterministas: cobertura completa de tokens del segmento (+0,15) y coincidencia de especificación numérica (+0,10). La coincidencia numérica conflictiva sigue penalizando (×0,5) y bloquea `auto`.
+- **Motivo**: con umbral 0,85 el motor era conservador pero dejaba demasiados casos claros en `ambiguous`; 0,80 alcanza `autoPrecision` 100 %, `falseAutoRate` 0 % y `ambiguousRecall` 100 % en las fixtures actuales sin introducir falsos autos.
+- **Consecuencia**: cualquier cambio futuro en el motor debe reejecutar `swift test --package-path Packages/QuoteCore --filter ParserEvaluation` y no puede subir `falseAutoRate` ni bajar del objetivo. Los umbrales solo se vuelven a tocar con datos de fixtures.

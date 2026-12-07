@@ -1,0 +1,26 @@
+{
+  "_comment": "DATOS DE PRUEBA. Los precios NO son reales. No usar en producción.",
+  "trade": "electrician",
+  "synonyms": [
+    ["enchufe", "toma de corriente", "base de enchufe"],
+    ["interruptor", "llave de luz"],
+    ["punto de luz", "luz", "foco"],
+    ["cable", "manguera"],
+    ["diferencial", "interruptor diferencial"],
+    ["mano de obra", "hora de trabajo"]
+  ],
+  "items": [
+    { "id": "enchufe-simple",    "name": "Enchufe simple",              "aliases": [],                       "unit": "ud", "price": 8.00,   "kind": "material", "category": "Mecanismos" },
+    { "id": "enchufe-doble",     "name": "Enchufe doble",               "aliases": [],                       "unit": "ud", "price": 12.00,  "kind": "material", "category": "Mecanismos" },
+    { "id": "interruptor-simple", "name": "Interruptor simple",         "aliases": [],                       "unit": "ud", "price": 7.00,   "kind": "material", "category": "Mecanismos" },
+    { "id": "interruptor-conmutado", "name": "Interruptor conmutado",   "aliases": ["conmutador"],           "unit": "ud", "price": 10.00,  "kind": "material", "category": "Mecanismos" },
+    { "id": "punto-luz",         "name": "Punto de luz",                "aliases": [],                       "unit": "ud", "price": 35.00,  "kind": "labor",    "category": "Iluminación" },
+    { "id": "led-empotrable",    "name": "Downlight LED empotrable",    "aliases": ["foco led"],             "unit": "ud", "price": 15.00,  "kind": "material", "category": "Iluminación" },
+    { "id": "cable-25",          "name": "Cable 2.5 mm",                "aliases": ["manguera 2.5"],         "unit": "m",  "price": 1.20,   "kind": "material", "category": "Cableado" },
+    { "id": "cable-15",          "name": "Cable 1.5 mm",                "aliases": ["manguera 1.5"],         "unit": "m",  "price": 0.90,   "kind": "material", "category": "Cableado" },
+    { "id": "diferencial-40a",   "name": "Diferencial 40A",             "aliases": [],                       "unit": "ud", "price": 45.00,  "kind": "material", "category": "Protección" },
+    { "id": "magnetotermico-16a", "name": "Magnetotérmico 16A",         "aliases": ["automatico 16a"],       "unit": "ud", "price": 12.00,  "kind": "material", "category": "Protección" },
+    { "id": "mano-obra-hora",    "name": "Mano de obra (hora)",         "aliases": [],                       "unit": "h",  "price": 30.00,  "kind": "labor",    "category": "Mano de obra" },
+    { "id": "desplazamiento",    "name": "Desplazamiento",              "aliases": [],                       "unit": "ud", "price": 20.00,  "kind": "travel",   "category": "Servicios" }
+  ]
+}

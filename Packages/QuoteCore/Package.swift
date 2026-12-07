@@ -11,15 +11,22 @@ let package = Package(
         .library(name: "QuoteCore", targets: ["QuoteCore"])
     ],
     targets: [
-        .target(name: "QuoteCore"),
+        .target(
+            name: "QuoteCore",
+            resources: [.process("Resources")]
+        ),
         .testTarget(
             name: "QuoteCoreTests",
             dependencies: ["QuoteCore"],
-            exclude: [
-                "Fixtures/catalog_fontaneria.sample.json",
-                "Fixtures/parser_cases_fontaneria.json"
-            ],
-            resources: [.copy("Fixtures/quote_calculator_vectors.tsv")]
+            resources: [
+                .copy("Fixtures/quote_calculator_vectors.tsv"),
+                .copy("Fixtures/catalog_fontaneria.sample.json"),
+                .copy("Fixtures/parser_cases_fontaneria.json"),
+                .copy("Fixtures/catalog_albanileria.sample.json"),
+                .copy("Fixtures/parser_cases_albanileria.json"),
+                .copy("Fixtures/catalog_electricidad.sample.json"),
+                .copy("Fixtures/parser_cases_electricidad.json")
+            ]
         )
     ]
 )
